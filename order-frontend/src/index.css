@@ -1,0 +1,127 @@
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: #121212;
+  color: #ffffff;
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+h1, h2, h3 {
+  color: #bb86fc;
+  margin-top: 0;
+}
+
+.card {
+  background: rgba(30, 30, 30, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #e0e0e0;
+}
+
+input {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #252525;
+  color: white;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #bb86fc;
+}
+
+button {
+  background: linear-gradient(135deg, #bb86fc 0%, #7f39fb 100%);
+  color: #fff;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 15px rgba(127, 57, 251, 0.4);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(127, 57, 251, 0.6);
+}
+
+button:disabled {
+  background: #555;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.order-card {
+  background: #222;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 20px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.order-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+.order-card p {
+  margin: 8px 0;
+  color: #ccc;
+}
+
+.order-card strong {
+  color: #fff;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 15px;
+  letter-spacing: 0.5px;
+}
+
+.status-PAYMENT_PROCESSING { background: rgba(243, 156, 18, 0.2); border: 1px solid #f39c12; color: #f39c12; }
+.status-KITCHEN_PREPARING { background: rgba(52, 152, 219, 0.2); border: 1px solid #3498db; color: #3498db; }
+.status-OUT_FOR_DELIVERY { background: rgba(155, 89, 182, 0.2); border: 1px solid #9b59b6; color: #9b59b6; }
+.status-DELIVERED { background: rgba(46, 204, 113, 0.2); border: 1px solid #2ecc71; color: #2ecc71; }
+.status-CANCELLED { background: rgba(231, 76, 60, 0.2); border: 1px solid #e74c3c; color: #e74c3c; }
+.status-CREATED { background: rgba(149, 165, 166, 0.2); border: 1px solid #95a5a6; color: #95a5a6; }

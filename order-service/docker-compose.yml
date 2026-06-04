@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: order-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: order_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # Initialize database with schema.sql
+      - ./src/main/resources/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    restart: unless-stopped
+
+  activemq:
+    image: apache/activemq-classic:latest
+    container_name: order-activemq
+    ports:
+      - "61616:61616" # JMS port
+      - "8161:8161"   # Web console port
+    restart: unless-stopped
+
+volumes:
+  mysql-data:

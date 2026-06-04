@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:camunda="http://camunda.org/schema/1.0/bpmn"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  id="Definitions_1"
+                  targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="order-process" name="Order Process" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1" name="Order Received">
+      <bpmn:outgoing>Flow_Start_To_Payment</bpmn:outgoing>
+    </bpmn:startEvent>
+    
+    <bpmn:sequenceFlow id="Flow_Start_To_Payment" sourceRef="StartEvent_1" targetRef="Task_PaymentService" />
+    
+    <bpmn:serviceTask id="Task_PaymentService" name="Process Payment" camunda:delegateExpression="${paymentDelegate}">
+      <bpmn:incoming>Flow_Start_To_Payment</bpmn:incoming>
+      <bpmn:outgoing>Flow_Payment_To_Gateway</bpmn:outgoing>
+    </bpmn:serviceTask>
+    
+    <bpmn:sequenceFlow id="Flow_Payment_To_Gateway" sourceRef="Task_PaymentService" targetRef="Gateway_PaymentDecision" />
+    
+    <bpmn:exclusiveGateway id="Gateway_PaymentDecision" name="Payment Successful?">
+      <bpmn:incoming>Flow_Payment_To_Gateway</bpmn:incoming>
+      <bpmn:outgoing>Flow_Payment_Success</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Payment_Failure</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    
+    <bpmn:sequenceFlow id="Flow_Payment_Success" name="Yes" sourceRef="Gateway_PaymentDecision" targetRef="Task_KitchenService">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${paymentSuccessful == true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    
+    <bpmn:sequenceFlow id="Flow_Payment_Failure" name="No" sourceRef="Gateway_PaymentDecision" targetRef="EndEvent_Cancelled">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${paymentSuccessful == false}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    
+    <bpmn:serviceTask id="Task_KitchenService" name="Prepare Order" camunda:delegateExpression="${kitchenDelegate}">
+      <bpmn:incoming>Flow_Payment_Success</bpmn:incoming>
+      <bpmn:outgoing>Flow_Kitchen_To_Delivery</bpmn:outgoing>
+    </bpmn:serviceTask>
+    
+    <bpmn:sequenceFlow id="Flow_Kitchen_To_Delivery" sourceRef="Task_KitchenService" targetRef="Task_DeliveryService" />
+    
+    <bpmn:serviceTask id="Task_DeliveryService" name="Deliver Order" camunda:delegateExpression="${deliveryDelegate}">
+      <bpmn:incoming>Flow_Kitchen_To_Delivery</bpmn:incoming>
+      <bpmn:outgoing>Flow_Delivery_To_End</bpmn:outgoing>
+    </bpmn:serviceTask>
+    
+    <bpmn:sequenceFlow id="Flow_Delivery_To_End" sourceRef="Task_DeliveryService" targetRef="EndEvent_Success" />
+    
+    <bpmn:endEvent id="EndEvent_Success" name="Order Completed">
+      <bpmn:incoming>Flow_Delivery_To_End</bpmn:incoming>
+    </bpmn:endEvent>
+    
+    <bpmn:endEvent id="EndEvent_Cancelled" name="Order Cancelled">
+      <bpmn:incoming>Flow_Payment_Failure</bpmn:incoming>
+    </bpmn:endEvent>
+  </bpmn:process>
+</bpmn:definitions>
